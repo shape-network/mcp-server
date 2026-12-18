@@ -27,6 +27,14 @@ Monitor Shape's network: RPC health, gas prices, block times, etc.
 
 Example prompt: "current shape status? gas prices looking mint-friendly?"
 
+#### `inspectShapeBridgeAsset`
+
+On Shape mainnet (`CHAIN_ID=360`), pass a token contract as `tokenAddress` or use the zero address to look up native ETH. The zero address is a lookup marker only. For example, `0x4200000000000000000000000000000000000006` is WETH and cannot pay native gas.
+
+The tool fetches the [Bitpont bridge token catalog](https://www.bitpont.com/developers/api-reference/#resources) for chain 360, matches the address locally and checks ERC-20 metadata against Shape RPC. No API key or wallet is needed. A result of `found: false` means the address was absent from this catalog response. A partial response can omit valid assets. A match does not establish liquidity, pricing or provider availability.
+
+Run `node --require ts-node/register/transpile-only --test tests/inspect-shape-bridge-asset.test.cjs` for offline tests.
+
 ### NFT Tools (`/tools/nft/`)
 
 #### `getCollectionAnalytics`
